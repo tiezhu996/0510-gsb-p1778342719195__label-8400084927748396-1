@@ -2,6 +2,7 @@ import Vue from 'vue'
 import VueRouter from 'vue-router'
 import Login from '../views/Login.vue'
 import Item from '../views/Item.vue'
+import Profile from '../views/Profile.vue'
 
 Vue.use(VueRouter)
 
@@ -20,7 +21,19 @@ const routes = [
     name: 'Item',
     component: Item,
     beforeEnter: (to, from, next) => {
-      // 检查是否已登录
+      const user = localStorage.getItem('user')
+      if (user) {
+        next()
+      } else {
+        next('/login')
+      }
+    }
+  },
+  {
+    path: '/profile',
+    name: 'Profile',
+    component: Profile,
+    beforeEnter: (to, from, next) => {
       const user = localStorage.getItem('user')
       if (user) {
         next()
