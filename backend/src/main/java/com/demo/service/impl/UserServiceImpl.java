@@ -31,4 +31,14 @@ public class UserServiceImpl implements UserService {
         }
         return null;
     }
+    
+    @Override
+    public User getById(Long id) {
+        return userMapper.findById(id);
+    }
+    
+    @Override
+    public boolean update(User user) {
+        return userMapper.update(user) > 0;
+    }
 }
