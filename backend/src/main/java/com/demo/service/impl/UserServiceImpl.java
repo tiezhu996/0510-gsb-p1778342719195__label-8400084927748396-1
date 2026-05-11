@@ -14,12 +14,10 @@ public class UserServiceImpl implements UserService {
     
     @Override
     public boolean register(User user) {
-        // 检查用户名是否已存在
         User existUser = userMapper.findByUsername(user.getUsername());
         if (existUser != null) {
             return false;
         }
-        // 插入新用户
         return userMapper.insert(user) > 0;
     }
     
@@ -30,5 +28,15 @@ public class UserServiceImpl implements UserService {
             return user;
         }
         return null;
+    }
+    
+    @Override
+    public User getUserById(Long id) {
+        return userMapper.findById(id);
+    }
+    
+    @Override
+    public boolean updateUser(User user) {
+        return userMapper.update(user) > 0;
     }
 }
