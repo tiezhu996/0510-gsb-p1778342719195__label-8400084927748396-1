@@ -48,11 +48,38 @@ public class UserController {
         
         User loginUser = userService.login(user.getUsername(), user.getPassword());
         if (loginUser != null) {
-            // 不返回密码
             loginUser.setPassword(null);
             return Result.success(loginUser);
         } else {
             return Result.error("用户名或密码错误");
+        }
+    }
+    
+    /**
+     * 获取用户信息
+     */
+    @GetMapping("/{id}")
+    public Result<User> getUserById(@PathVariable Long id) {
+        User user = userService.getUserById(id);
+        if (user != null) {
+            user.setPassword(null);
+            return Result.success(user);
+        } else {
+            return Result.error("用户不存在");
+        }
+    }
+    
+    /**
+     * 更新用户信息
+     */
+    @PutMapping("/{id}")
+    public Result<String> updateUser(@PathVariable Long id, @RequestBody User user) {
+        user.setId(id);
+        boolean success = userService.updateUser(user);
+        if (success) {
+            return Result.success("更新成功");
+        } else {
+            return Result.error("更新失败");
         }
     }
 }

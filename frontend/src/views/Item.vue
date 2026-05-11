@@ -3,7 +3,8 @@
     <header class="header">
       <h1>商品页面</h1>
       <div class="user-info">
-        <span>欢迎，{{ username }}</span>
+        <span>欢迎，{{ displayName }}</span>
+        <button @click="goProfile" class="profile-btn">个人中心</button>
         <button @click="logout" class="logout-btn">退出登录</button>
       </div>
     </header>
@@ -23,7 +24,13 @@ export default {
   name: 'Item',
   data() {
     return {
-      username: ''
+      username: '',
+      nickname: ''
+    }
+  },
+  computed: {
+    displayName() {
+      return this.nickname || this.username
     }
   },
   created() {
@@ -31,9 +38,13 @@ export default {
     if (userStr) {
       const user = JSON.parse(userStr)
       this.username = user.username
+      this.nickname = user.nickname || ''
     }
   },
   methods: {
+    goProfile() {
+      this.$router.push('/profile')
+    },
     logout() {
       localStorage.removeItem('user')
       this.$router.push('/login')
@@ -69,6 +80,20 @@ export default {
 
 .user-info span {
   color: #666;
+}
+
+.profile-btn {
+  padding: 8px 20px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.profile-btn:hover {
+  background: #5a6fd6;
 }
 
 .logout-btn {

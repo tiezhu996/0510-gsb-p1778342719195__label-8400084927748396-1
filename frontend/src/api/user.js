@@ -18,3 +18,13 @@ export function login(username, password) {
 export function register(username, password) {
   return api.post('/user/register', { username, password })
 }
+
+// 获取用户信息
+export function getUserInfo(id) {
+  return api.get(`/user/${id}`)
+}
+
+// 更新用户信息
+export function updateUserInfo(id, data) {
+  return api.put(`/user/${id}`, data)
+}
