@@ -31,4 +31,18 @@ public class UserServiceImpl implements UserService {
         }
         return null;
     }
+
+    @Override
+    public User getProfile(Long id) {
+        User user = userMapper.findById(id);
+        if (user != null) {
+            user.setPassword(null);
+        }
+        return user;
+    }
+
+    @Override
+    public boolean updateProfile(User user) {
+        return userMapper.updateProfile(user) > 0;
+    }
 }
