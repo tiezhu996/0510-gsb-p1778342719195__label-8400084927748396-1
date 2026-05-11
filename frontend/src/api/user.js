@@ -18,3 +18,11 @@ export function login(username, password) {
 export function register(username, password) {
   return api.post('/user/register', { username, password })
 }
+
+export function getProfile(id) {
+  return api.get('/user/profile/' + id)
+}
+
+export function updateProfile(data) {
+  return api.put('/user/profile', data)
+}
