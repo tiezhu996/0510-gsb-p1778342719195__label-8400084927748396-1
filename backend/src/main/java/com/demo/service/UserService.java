@@ -13,4 +13,14 @@ public interface UserService {
      * 用户登录
      */
     User login(String username, String password);
+    
+    /**
+     * 根据ID获取用户信息
+     */
+    User getById(Long id);
+    
+    /**
+     * 更新用户信息
+     */
+    boolean update(User user);
 }

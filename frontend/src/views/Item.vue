@@ -4,6 +4,7 @@
       <h1>商品页面</h1>
       <div class="user-info">
         <span>欢迎，{{ username }}</span>
+        <button @click="goToProfile" class="profile-btn">个人中心</button>
         <button @click="logout" class="logout-btn">退出登录</button>
       </div>
     </header>
@@ -34,6 +35,9 @@ export default {
     }
   },
   methods: {
+    goToProfile() {
+      this.$router.push('/profile')
+    },
     logout() {
       localStorage.removeItem('user')
       this.$router.push('/login')
@@ -69,6 +73,20 @@ export default {
 
 .user-info span {
   color: #666;
+}
+
+.profile-btn {
+  padding: 8px 20px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.profile-btn:hover {
+  background: #5a67d8;
 }
 
 .logout-btn {
